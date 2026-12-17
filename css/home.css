@@ -1,0 +1,35 @@
+/* ============================================================
+   入口のページ（index.html）専用。色などは base.css の変数を使う。
+   ============================================================ */
+
+.home {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 48px var(--gutter);
+}
+.home-title {
+  margin: 0 0 20px;
+  font-size: clamp(44px, 7vw, 76px);
+  font-weight: normal;
+  line-height: 1.05;
+}
+.home-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--c-ink);
+  border-bottom: 2px solid var(--c-ink);
+}
+.home-links li + li { border-top: 1px solid var(--c-rule); }
+.home-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  font-size: 20px;
+  color: var(--c-ink);
+  text-decoration: none;
+}
+.home-links a::after { content: "›"; color: var(--c-ink-soft); }
+.home-links a:hover { background: var(--c-select); }
+.home-links a:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }

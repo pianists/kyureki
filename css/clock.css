@@ -1,0 +1,101 @@
+/* ============================================================
+   時計のページ（clock.html）専用。色などは base.css の変数を使う。
+   ============================================================ */
+
+/* ---------- 全体の配置（1段組み） ---------- */
+.clock-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 8px var(--gutter) 24px;
+}
+
+/* ---------- 今の刻 ---------- */
+.today-line {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--c-ink-soft);
+}
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+}
+/* 今の刻の名前を主役に */
+.now-name {
+  font-size: clamp(44px, 7vw, 76px);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+}
+.now-shi { font-size: 20px; }
+.now-next {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--c-ink-soft);
+}
+
+/* ---------- 文字盤 ---------- */
+.dial-wrap {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--c-ink);
+}
+.dial {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  font-family: var(--font-main);
+}
+.dial-rim { fill: none; stroke: var(--c-ink); stroke-width: 1.2; }
+.koku { stroke: var(--c-rule); stroke-width: 0.8; }
+.koku.is-day { fill: var(--c-paper); }
+.koku.is-night { fill: var(--c-night); }
+.koku.is-now { stroke: var(--c-ink); stroke-width: 1.2; }
+.tick-half { stroke: var(--c-ink-faint); stroke-width: 0.8; }
+.tick-mutsu { stroke: var(--c-ink); stroke-width: 2; }
+
+.koku-num,
+.koku-shi { text-anchor: middle; }
+.koku-num,
+.koku-shi,
+.mutsu-label { dominant-baseline: central; }
+.koku-num { font-size: 13px; fill: var(--c-ink); }
+.koku-shi { font-size: 9px; fill: var(--c-ink-soft); }
+.koku-num.is-now,
+.koku-shi.is-now { fill: var(--c-shu); }
+.mutsu-label { font-size: 9px; fill: var(--c-ink-soft); }
+
+.hand { stroke: var(--c-shu); stroke-width: 2; stroke-linecap: round; }
+.hand-pin { fill: var(--c-shu); }
+
+/* ---------- 場所と一刻の長さ ---------- */
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 20px;
+}
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.place select {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--c-rule);
+  border-radius: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font: 16px var(--font-main);
+}
+
+.koku-len {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--c-ink-soft);
+}
+.show-solar .koku-len { display: flex !important; flex-wrap: wrap; gap: 0 16px; }

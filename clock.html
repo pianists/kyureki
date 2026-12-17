@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>和時計</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/clock.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">和時計</h1>
+    <div class="header-tools">
+      <label class="place">
+        <span>場所</span>
+        <select id="city"></select>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-time">
+        <span>今の時刻を表示</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="clock-main">
+    <section class="clock">
+      <p id="today-line" class="today-line"></p>
+      <div class="now">
+        <span id="now-name" class="now-name"></span>
+        <span id="now-shi" class="now-shi"></span>
+      </div>
+      <p id="now-next" class="now-next"></p>
+      <p id="koku-len" class="koku-len solar"></p>
+      <div id="dial" class="dial-wrap"></div>
+    </section>
+  </main>
+
+  <script src="js/koyomi.js"></script>
+  <script src="js/clock.js"></script>
+</body>
+</html>

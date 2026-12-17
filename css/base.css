@@ -1,0 +1,109 @@
+/* ============================================================
+   旧暦 共通スタイル（版本の暦: 白い紙に墨一色、朱は印として一か所だけ）
+   色や書体は :root の変数でまとめて変えられます。
+   入口（index.html）、暦（calendar.html）、時計（clock.html）のすべてで読み込みます。
+   ============================================================ */
+
+:root {
+  /* 色 */
+  --c-paper: #ffffff;       /* 紙 */
+  --c-ink: #1c1b19;         /* 墨 */
+  --c-ink-soft: #6f6b66;    /* 薄墨（補助の情報） */
+  --c-ink-faint: #a8a49e;   /* さらに薄い墨（読みがななど） */
+  --c-rule: #cfcbc4;        /* 罫線 */
+  --c-select: #f1efea;      /* 選んだ日の地 */
+  --c-shu: #c23a22;         /* 朱（暦では今日と節気、時計では今の刻だけに使う） */
+  --c-moon: #f2c230;        /* 月の光っている部分 */
+  --c-night: #e4e1db;       /* 時計の夜の刻 */
+
+  /* 書体 */
+  --font-main: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+
+  /* 寸法 */
+  --gutter: max(16px, 4vw);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font: 16px/1.5 var(--font-main);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+
+/* 新暦・今の時刻の表示切り替え */
+.solar { display: none !important; }
+.show-solar .solar { display: revert !important; }
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 6px var(--gutter) 0;
+  font-size: 14px;
+  color: var(--c-ink-soft);
+}
+.site-title {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: normal;
+  color: var(--c-ink);
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  cursor: pointer;
+}
+.toggle input { accent-color: var(--c-ink); width: 16px; height: 16px; }
+
+/* ---------- 全体の配置 ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 8px var(--gutter) 24px;
+}
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+/* ---------- 月の形（影は墨、光っている部分は黄） ---------- */
+.moon { overflow: visible; }
+.moon-dark { fill: var(--c-ink); stroke: var(--c-ink); stroke-width: 1.2; }
+.moon-lit { fill: var(--c-moon); }
+
+.reading {
+  display: block;
+  font-size: 13px;
+  color: var(--c-ink-soft);
+}
+
+/* ---------- フッター ---------- */
+.site-footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 32px;
+  font-size: 13px;
+  color: var(--c-ink-soft);
+}

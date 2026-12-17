@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>旧暦</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/calendar.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title">旧暦</h1>
+    <label class="toggle">
+      <input type="checkbox" id="toggle-solar">
+      <span>新暦を表示</span>
+    </label>
+  </header>
+
+  <main class="layout">
+    <section class="calendar">
+      <div class="month-bar">
+        <div id="month-title" class="month-title"></div>
+        <nav class="month-nav">
+          <button type="button" id="prev" class="nav-btn">‹ 前の月</button>
+          <button type="button" id="today" class="nav-btn">今日</button>
+          <button type="button" id="next" class="nav-btn">次の月 ›</button>
+        </nav>
+      </div>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <aside class="side">
+      <section id="detail" class="detail" aria-live="polite"></section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    2033年は閏十一月案で計算しています。節気や候の日付は、まれに1日ずれることがあります。
+  </footer>
+
+  <script src="js/koyomi.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
