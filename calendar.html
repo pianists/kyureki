@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>旧暦</title>
+  <link rel="icon" href="img/calendar-icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="calendar.webmanifest">
+  <link rel="apple-touch-icon" href="img/calendar-192.png">
+  <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/calendar.css">
 </head>
@@ -40,5 +44,10 @@
 
   <script src="js/koyomi.js"></script>
   <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
 </body>
 </html>

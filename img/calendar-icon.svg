@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 枠（和時計アイコンとそろえた黒） -->
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#1c1b19"/>
+  <!-- 暦の紙 -->
+  <rect x="9" y="12" width="46" height="45" rx="4" fill="#f1efea"/>
+  <!-- 上部の赤い帯 -->
+  <path d="M9 16 A4 4 0 0 1 13 12 L51 12 A4 4 0 0 1 55 16 L55 23 L9 23 Z" fill="#c23a22"/>
+  <!-- 綴じ紐 -->
+  <g fill="#f2c230">
+    <rect x="20" y="7" width="3.5" height="9" rx="1.75"/>
+    <rect x="40.5" y="7" width="3.5" height="9" rx="1.75"/>
+  </g>
+  <!-- 三日月（旧暦＝月の満ち欠け） -->
+  <mask id="crescent">
+    <rect width="64" height="64" fill="#fff"/>
+    <circle cx="27" cy="36" r="9" fill="#000"/>
+  </mask>
+  <circle cx="22" cy="40" r="9.5" fill="#f2c230" stroke="#c9a020" stroke-width="0.6" mask="url(#crescent)"/>
+  <!-- 「暦」 -->
+  <text x="42" y="40" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif" font-size="17" font-weight="700" fill="#1c1b19" text-anchor="middle" dominant-baseline="central">暦</text>
+</svg>
